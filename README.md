@@ -6,6 +6,10 @@
 
 <p align="center"><strong>Your MacBook's notch, turned into a window switcher.</strong></p>
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Hovering the notch opens Fold's window list; picking a window switches to it">
+</p>
+
 Rest the cursor on the notch for a moment and Fold opens a dimmed, blurred overlay listing every open window. Hover a window to see a large live preview, then click it to jump there.
 
 Fold lives in the menu bar and has no Dock icon. It makes no network requests: the window list, thumbnails and switching all stay on your Mac.
@@ -63,6 +67,10 @@ Then click **Relaunch Fold**.
 You can reopen this guide any time from the menu bar menu (**Welcome Guide…**).
 
 ## Usage
+
+<p align="center">
+  <img src="docs/preview.png" alt="Fold's overlay: a list of open windows with a large preview of the highlighted one">
+</p>
 
 | Action | How |
 | --- | --- |
