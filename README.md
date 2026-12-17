@@ -91,7 +91,7 @@ scripts/build.sh            # release build into build/Fold.app
 scripts/build.sh --debug    # debug build
 scripts/build.sh --run      # build, quit any running Fold, and relaunch
 swift test                  # unit tests
-swift scripts/make-icon.swift .   # regenerate resources/AppIcon.icns and docs/icon.png
+swift scripts/make-icon.swift .   # build resources/AppIcon.icns and docs/icon.png from resources/IconSource.png
 ```
 
 This is a Swift package with no Xcode project. The app bundle is put together by `scripts/build.sh`.
