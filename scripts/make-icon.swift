@@ -2,6 +2,7 @@
 // Usage: swift scripts/make-icon.swift [repository-root]
 // Keep IconSource.png unchanged so the supplied colors and texture are preserved.
 import AppKit
+import SwiftUI
 
 let canvas: CGFloat = 1024
 let root = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : ".")
@@ -20,9 +21,17 @@ func renderPNG(size: Int) -> Data {
     rep.size = NSSize(width: canvas, height: canvas)
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    NSGraphicsContext.current?.imageInterpolation = .high
-    artwork.draw(in: CGRect(x: 0, y: 0, width: canvas, height: canvas),
-                 from: .zero, operation: .copy, fraction: 1)
+    // Fit the approved tile to the macOS icon grid. The source includes a
+    // blue preview backdrop, so clip just inside the tile's continuous corners.
+    let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
+    let mask = RoundedRectangle(cornerRadius: 216, style: .continuous)
+    let context = NSGraphicsContext.current!.cgContext
+    context.addPath(mask.path(in: tile).cgPath)
+    context.clip()
+    context.interpolationQuality = .high
+    // Source coordinates are in points from the lower left.
+    artwork.draw(in: tile, from: CGRect(x: 120, y: 132, width: 1008, height: 1008),
+                 operation: .copy, fraction: 1)
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])!
 }
