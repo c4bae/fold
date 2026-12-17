@@ -20,14 +20,27 @@ func renderPNG(size: Int) -> Data {
     rep.size = NSSize(width: canvas, height: canvas)
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    // The artwork includes the rim, shadow, and transparent corners. Trim only
-    // the excess padding so the 920px tile spans 824pt on the macOS icon grid.
-    let bounds = CGRect(origin: .zero, size: artwork.size)
-    let padding = bounds.width * 56 / 1254
+    // Fit the fan tile to the macOS grid, excluding the gray preview backdrop.
+    // AppKit measures the source rectangle from the lower left.
+    let scale = artwork.size.width / 1254
+    let sourceRect = CGRect(x: 119, y: 133, width: 987, height: 983)
+        .applying(CGAffineTransform(scaleX: scale, y: scale))
+    let tile = CGRect(x: 100, y: 100, width: 824, height: 824)
+    let outline = NSBezierPath(roundedRect: tile, xRadius: 214, yRadius: 214)
+
+    NSGraphicsContext.saveGraphicsState()
+    let shadow = NSShadow()
+    shadow.shadowOffset = NSSize(width: 0, height: -12)
+    shadow.shadowBlurRadius = 24
+    shadow.shadowColor = NSColor.black.withAlphaComponent(0.18)
+    shadow.set()
+    NSColor.white.setFill()
+    outline.fill()
+    NSGraphicsContext.restoreGraphicsState()
+
+    outline.addClip()
     NSGraphicsContext.current?.imageInterpolation = .high
-    artwork.draw(in: CGRect(x: 0, y: 0, width: canvas, height: canvas),
-                 from: bounds.insetBy(dx: padding, dy: padding),
-                 operation: .copy, fraction: 1)
+    artwork.draw(in: tile, from: sourceRect, operation: .copy, fraction: 1)
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])!
 }
