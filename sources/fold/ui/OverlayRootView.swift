@@ -82,11 +82,19 @@ private struct CreditLink: View {
 
     var body: some View {
         Button(action: action) {
-            Text("by c4bae")
-                .font(.system(size: 12, weight: .medium))
-                .underline(isHovered)
-                .foregroundStyle(.white.opacity(isHovered ? 0.85 : 0.45))
-                .padding(.horizontal, 8)
+            HStack(spacing: 6) {
+                // The bundle's AppIcon.icns; its built-in margin keeps it
+                // visually close to the text's cap height.
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .frame(width: 20, height: 20)
+                    .opacity(isHovered ? 1 : 0.7)
+                Text("by c4bae")
+                    .font(.system(size: 12, weight: .medium))
+                    .underline(isHovered)
+                    .foregroundStyle(.white.opacity(isHovered ? 0.85 : 0.45))
+            }
+            .padding(.horizontal, 8)
                 .padding(.vertical, 4)
                 .contentShape(Rectangle())
         }
