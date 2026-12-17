@@ -69,7 +69,7 @@ You can reopen this guide any time from the menu bar menu (**Welcome Guide…**)
 ## Usage
 
 <p align="center">
-  <img src="docs/preview.png" alt="Fold's overlay: a list of open windows with a large preview of the highlighted one">
+  <img src="docs/overlay.png" alt="Fold's overlay: a list of open windows with a large preview of the highlighted one">
 </p>
 
 | Action | How |
