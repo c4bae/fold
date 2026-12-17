@@ -23,7 +23,9 @@ enum WindowProvider {
                 layer: window.windowLayer,
                 frame: window.frame,
                 appName: app.applicationName,
-                bundleID: app.bundleIdentifier
+                bundleID: app.bundleIdentifier,
+                pid: app.processID,
+                title: window.title ?? ""
             )
         }
 
