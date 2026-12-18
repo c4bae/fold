@@ -3,7 +3,7 @@ import ApplicationServices
 import CoreGraphics
 
 /// The permissions Fold uses: Screen Recording for window titles and
-/// thumbnails, Accessibility for raising a specific window.
+/// thumbnails, Accessibility for raising or closing a specific window.
 enum PermissionManager {
     static var hasScreenRecording: Bool {
         CGPreflightScreenCaptureAccess()

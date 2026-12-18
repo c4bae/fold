@@ -64,7 +64,7 @@ private struct OnboardingView: View {
                         PermissionManager.requestScreenRecording()
                     }
                 }
-                Step(number: 2, text: "Accessibility lets Fold bring the exact window you pick to the front, even when an app has several open. Turn on Fold under Privacy & Security > Accessibility.") {
+                Step(number: 2, text: "Accessibility lets Fold bring the exact window you pick to the front, even when an app has several open, and close windows for you. Turn on Fold under Privacy & Security > Accessibility.") {
                     Button("Open Accessibility Settings") {
                         PermissionManager.requestAccessibility()
                     }

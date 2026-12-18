@@ -9,6 +9,7 @@ struct SwitcherView: View {
     let windows: [WindowInfo]
     let screenSize: CGSize
     let onSelect: (WindowInfo) -> Void
+    let onClose: (WindowInfo) -> Void
     let onContentFrameChange: (CGRect) -> Void
 
     @State private var columnFrame: CGRect = .zero
@@ -93,7 +94,9 @@ struct SwitcherView: View {
                 StripView(
                     window: window,
                     isHighlighted: window.id == model.highlightedID,
-                    height: Self.rowHeight
+                    isClosing: model.closingIDs.contains(window.id),
+                    height: Self.rowHeight,
+                    onClose: { onClose(window) }
                 )
                 .id(window.id)
                 .onHover { hovering in

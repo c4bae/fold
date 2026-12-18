@@ -33,6 +33,7 @@ final class SwitcherViewLayoutTests: XCTestCase {
             windows: windows,
             screenSize: screen,
             onSelect: { _ in },
+            onClose: { _ in },
             onContentFrameChange: { reported = $0 }
         )
         let window = NSWindow(contentRect: CGRect(origin: .zero, size: screen), styleMask: .borderless, backing: .buffered, defer: false)

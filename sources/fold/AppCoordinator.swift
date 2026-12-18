@@ -8,6 +8,7 @@ final class AppCoordinator {
     private let overlay = OverlayController()
     private let model = SwitcherModel()
     private let switcher: WindowSwitcher = AccessibilityWindowSwitcher()
+    private let closer: WindowCloser = AccessibilityWindowCloser()
     private let thumbnailService = ThumbnailService()
 
     private static let authorURL = URL(string: "https://github.com/c4bae")!
@@ -23,6 +24,7 @@ final class AppCoordinator {
             OverlayRootView(
                 model: model,
                 onSelect: { [weak self] window in self?.select(window) },
+                onClose: { [weak self] window in self?.close(window) },
                 onBackgroundClick: { [weak self] in self?.overlay.hide() },
                 onCreditClick: { [weak self] in
                     self?.overlay.hide()
@@ -80,5 +82,32 @@ final class AppCoordinator {
     private func select(_ window: WindowInfo) {
         overlay.hide()
         switcher.switchTo(window)
+    }
+
+    private func close(_ window: WindowInfo) {
+        guard PermissionManager.hasAccessibility else {
+            // Close first; the overlay would cover System Settings.
+            overlay.hide()
+            PermissionManager.requestAccessibility()
+            return
+        }
+        guard model.beginClosing(window.id) else { return }
+        let session = model.session
+        Task {
+            let result = await closer.close(window)
+            // The overlay may have been dismissed or reopened meanwhile.
+            guard overlay.isVisible, model.session == session else { return }
+            model.endClosing(window.id, session: session)
+            switch result {
+            case .closed:
+                model.removeWindow(window.id, session: session)
+                overlay.refocus()
+            case .stillOpen:
+                // Probably asking to save; the overlay would cover the dialog.
+                select(window)
+            case .unavailable:
+                NSSound.beep()
+            }
+        }
     }
 }

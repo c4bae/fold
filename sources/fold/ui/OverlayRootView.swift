@@ -7,6 +7,7 @@ import SwiftUI
 struct OverlayRootView: View {
     let model: SwitcherModel
     let onSelect: (WindowInfo) -> Void
+    let onClose: (WindowInfo) -> Void
     let onBackgroundClick: () -> Void
     let onCreditClick: () -> Void
     let onOpenPermissionSettings: () -> Void
@@ -55,6 +56,7 @@ struct OverlayRootView: View {
                 windows: windows,
                 screenSize: screenSize,
                 onSelect: onSelect,
+                onClose: onClose,
                 onContentFrameChange: { contentFrame = $0 }
             )
         case .failed(let message):

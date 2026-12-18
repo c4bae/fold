@@ -2,11 +2,13 @@ import ApplicationServices
 
 /// Finds the Accessibility element behind a listed window.
 enum AccessibilityWindow {
+    /// Keeps an unresponsive app from stalling the main thread for the default
+    /// six seconds.
+    static let messagingTimeout: Float = 0.5
+
     static func element(for window: WindowInfo) -> AXUIElement? {
         let app = AXUIElementCreateApplication(window.pid)
-        // Don't let an unresponsive app stall the main thread for the
-        // default six seconds.
-        AXUIElementSetMessagingTimeout(app, 0.5)
+        AXUIElementSetMessagingTimeout(app, messagingTimeout)
         var value: CFTypeRef?
         guard AXUIElementCopyAttributeValue(app, kAXWindowsAttribute as CFString, &value) == .success,
               let elements = value as? [AXUIElement] else { return nil }

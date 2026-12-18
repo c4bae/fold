@@ -79,6 +79,13 @@ final class OverlayController {
         installMouseMonitors()
     }
 
+    /// Takes keyboard input back after another window was closed, which can
+    /// hand focus to that app's next window.
+    func refocus() {
+        guard isVisible else { return }
+        panel.makeKey()
+    }
+
     func hide() {
         guard isVisible else { return }
         isVisible = false
