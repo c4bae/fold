@@ -27,6 +27,9 @@ final class OverlayPanel: NSPanel {
         isReleasedWhenClosed = false
         acceptsMouseMovedEvents = true
         animationBehavior = .none
+        // The cursor is at the panel's top edge when it opens at the notch,
+        // where AppKit would show a resize cursor that then sticks.
+        disableCursorRects()
     }
 
     override var canBecomeKey: Bool { true }
