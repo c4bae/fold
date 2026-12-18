@@ -19,6 +19,7 @@ Fold lives in the menu bar and has no Dock icon. It makes no network requests: t
 - **Notch trigger.** Hold the cursor on the notch for about 180 ms to open the switcher. Moving past the notch quickly does nothing.
 - **Front-to-back window list.** Windows are listed in their current stacking order, so the one you used last is at the top.
 - **Live previews.** The highlighted window gets a large thumbnail beside the list.
+- **Close windows in place.** Click the X on a row to close that window without leaving the switcher.
 - **Keyboard support.** Use `↑` `↓` to move the highlight, `Return` to switch, and `Esc` to close.
 - **Gets out of the way.** The overlay closes when you click empty space, move the pointer away, or press `Esc`.
 - **Works without a notch.** On a Mac with no notch, the trigger is a thin strip at the top center of the main display.
@@ -60,7 +61,7 @@ macOS ties the Screen Recording permission to the app's code signature. An unsig
 Fold needs two permissions. On first launch, a welcome window walks you through granting them:
 
 - **Screen Recording** lets Fold read window titles and capture previews. Click **Open Screen Recording Settings** and turn on Fold under *Privacy & Security → Screen & System Audio Recording*.
-- **Accessibility** lets Fold bring the exact window you pick to the front, even when an app has several windows open. Click **Open Accessibility Settings** and turn on Fold under *Privacy & Security → Accessibility*. Without it, Fold still switches apps, but macOS decides which of the app's windows comes forward.
+- **Accessibility** lets Fold bring the exact window you pick to the front, even when an app has several windows open, and close windows from the list. Click **Open Accessibility Settings** and turn on Fold under *Privacy & Security → Accessibility*. Without it, Fold still switches apps, but macOS decides which of the app's windows comes forward, and closing windows doesn't work.
 
 Then click **Relaunch Fold**.
 
@@ -77,6 +78,7 @@ You can reopen this guide any time from the menu bar menu (**Welcome Guide…**)
 | Open the switcher | Rest the cursor on the notch, or choose **Open Fold** from the menu bar menu |
 | Preview a window | Hover it, or use `↑` / `↓` |
 | Switch to it | Click it, or press `Return` |
+| Close a window | Click the X at the right of its row. If the app asks to save changes, Fold switches to the window so you can answer |
 | Close the switcher | `Esc`, click empty space, or move the pointer away |
 
 ## Limitations
@@ -103,7 +105,7 @@ sources/fold/
 ├── trigger/               # notch geometry and the hover trigger
 ├── overlay/               # overlay panel, keyboard handling, pointer dismissal
 ├── windows/               # window list (ScreenCaptureKit) and thumbnails
-├── switching/             # raising the chosen window (Accessibility)
+├── switching/             # raising and closing windows (Accessibility)
 ├── permissions/           # Screen Recording checks and the welcome window
 └── ui/                    # SwiftUI views and the switcher model
 ```
