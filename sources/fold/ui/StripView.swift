@@ -32,12 +32,16 @@ struct StripView: View {
         .frame(height: height)
         .background(
             RoundedRectangle(cornerRadius: 12)
-                .fill(.white.opacity(isHighlighted ? 0.22 : 0.08))
+                .fill(.white)
+                // Scoped to the opacity: animating the whole row would also
+                // slide it when the list shifts after a window is closed.
+                .animation(.easeOut(duration: 0.08)) { fill in
+                    fill.opacity(isHighlighted ? 0.22 : 0.08)
+                }
         )
         // Rasterize on the GPU; otherwise SwiftUI redraws the row (including
         // rescaling the icon) on the CPU every animation frame.
         .drawingGroup()
-        .animation(.easeOut(duration: 0.08), value: isHighlighted)
         .contentShape(RoundedRectangle(cornerRadius: 12))
         // Outside the drawing group, which is for the static row content.
         .overlay(alignment: .trailing) {
