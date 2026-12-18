@@ -21,7 +21,7 @@ Fold lives in the menu bar and has no Dock icon. It makes no network requests: t
 - **Live previews.** The highlighted window gets a large thumbnail beside the list.
 - **Close windows in place.** Click the X on a row to close that window without leaving the switcher.
 - **Keyboard support.** Use `↑` `↓` to move the highlight, `Return` to switch, and `Esc` to close.
-- **Gets out of the way.** The overlay closes when you click empty space, move the pointer away, or press `Esc`.
+- **Gets out of the way.** The overlay closes when you click empty space, move the pointer off to the side, or press `Esc`.
 - **Works without a notch.** On a Mac with no notch, the trigger is a thin strip at the top center of the main display.
 - **Launch at Login.** Turn it on from the menu bar menu.
 
@@ -79,7 +79,7 @@ You can reopen this guide any time from the menu bar menu (**Welcome Guide…**)
 | Preview a window | Hover it, or use `↑` / `↓` |
 | Switch to it | Click it, or press `Return` |
 | Close a window | Click the X at the right of its row. If the app asks to save changes, Fold switches to the window so you can answer |
-| Close the switcher | `Esc`, click empty space, or move the pointer away |
+| Close the switcher | `Esc`, click empty space, or move the pointer off to the side |
 
 ## Limitations
 

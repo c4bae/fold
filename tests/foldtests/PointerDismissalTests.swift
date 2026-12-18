@@ -31,6 +31,16 @@ final class PointerDismissalTests: XCTestCase {
         XCTAssertFalse(dismissal.pointerMoved(to: CGPoint(x: 500, y: 982)))
     }
 
+    func testSpaceAboveContentKeepsOverlayOpenUpToTheScreenTop() {
+        var dismissal = PointerDismissal(contentRect: content, notchRect: notch)
+        _ = dismissal.pointerMoved(to: CGPoint(x: 500, y: 400))
+        XCTAssertFalse(dismissal.pointerMoved(to: CGPoint(x: 250, y: 800)))
+        XCTAssertFalse(dismissal.pointerMoved(to: CGPoint(x: 250, y: notch.maxY)))
+        // Beside the content, or on a display above this one.
+        XCTAssertTrue(dismissal.pointerMoved(to: CGPoint(x: 50, y: 800)))
+        XCTAssertTrue(dismissal.pointerMoved(to: CGPoint(x: 250, y: notch.maxY + 50)))
+    }
+
     func testNoContentNeverDismisses() {
         var dismissal = PointerDismissal(notchRect: notch)
         XCTAssertFalse(dismissal.pointerMoved(to: CGPoint(x: 0, y: 0)))
