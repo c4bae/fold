@@ -15,6 +15,8 @@ final class SwitcherModel {
     private(set) var content: Content = .loading
     var highlightedID: CGWindowID?
     private(set) var thumbnails: [CGWindowID: CGImage] = [:]
+    /// Windows asked to close that haven't gone away yet.
+    private(set) var closingIDs: Set<CGWindowID> = []
 
     /// Bumped on every new session so a slow fetch from a previous open can't
     /// overwrite the current list.
@@ -35,6 +37,7 @@ final class SwitcherModel {
         content = .loading
         highlightedID = nil
         thumbnails = [:]
+        closingIDs = []
         return session
     }
 
@@ -56,6 +59,31 @@ final class SwitcherModel {
     func setThumbnail(_ image: CGImage, for id: CGWindowID, session: Int) {
         guard session == self.session else { return }
         thumbnails[id] = image
+    }
+
+    /// Marks a window as closing. Returns false if it already is, so a double
+    /// click doesn't close it twice.
+    func beginClosing(_ id: CGWindowID) -> Bool {
+        closingIDs.insert(id).inserted
+    }
+
+    func endClosing(_ id: CGWindowID, session: Int) {
+        guard session == self.session else { return }
+        closingIDs.remove(id)
+    }
+
+    /// Drops a closed window. If it was highlighted, the highlight moves to
+    /// the row that takes its place, or to the new last row.
+    func removeWindow(_ id: CGWindowID, session: Int) {
+        guard session == self.session else { return }
+        var remaining = windows
+        guard let index = remaining.firstIndex(where: { $0.id == id }) else { return }
+        remaining.remove(at: index)
+        content = .windows(remaining)
+        thumbnails[id] = nil
+        if highlightedID == id {
+            highlightedID = remaining.isEmpty ? nil : remaining[min(index, remaining.count - 1)].id
+        }
     }
 
     func setFailure(_ message: String, session: Int) {
