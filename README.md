@@ -7,7 +7,7 @@
 <p align="center"><strong>Your MacBook's notch, turned into a window switcher.</strong></p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Hovering the notch opens Fold's window list; picking a window switches to it">
+  <img src="docs/fold.gif" alt="Hovering the notch opens Fold's window list; clicking a window switches to it, and the X closes it">
 </p>
 
 Rest the cursor on the notch for a moment and Fold opens a dimmed, blurred overlay listing every open window. Hover a window to see a large live preview, then click it to jump there.
@@ -70,7 +70,7 @@ You can reopen this guide any time from the menu bar menu (**Welcome Guide…**)
 ## Usage
 
 <p align="center">
-  <img src="docs/overlay.png" alt="Fold's overlay: a list of open windows with a large preview of the highlighted one">
+  <img src="docs/switcher.png" alt="Fold's overlay: a list of open windows, each with a close button, and a large preview of the highlighted one">
 </p>
 
 | Action | How |
