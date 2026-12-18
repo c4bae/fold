@@ -24,10 +24,10 @@ struct AccessibilityWindowCloser: WindowCloser {
         guard let element = AccessibilityWindow.element(for: window),
               let button = Self.closeButton(of: element) else { return .unavailable }
 
-        // An app that answers the press with a modal dialog doesn't reply in
-        // time, so a timeout still counts as pressed.
-        let error = AXUIElementPerformAction(button, kAXPressAction as CFString)
-        guard error == .success || error == .cannotComplete else { return .unavailable }
+        // The result is ignored because it can't be trusted: Mail reports a
+        // failure while closing, and an app that opens a modal dialog times
+        // out. Whether the window goes away is what counts.
+        AXUIElementPerformAction(button, kAXPressAction as CFString)
 
         let deadline = ContinuousClock.now + Self.timeout
         while ContinuousClock.now < deadline {
